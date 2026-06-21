@@ -1,0 +1,2535 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>samastudio — Aesthetic Zen Sanctuary</title>
+
+    <!-- Google Fonts: Bodoni Moda (High contrast serif) & Manrope (Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome for Premium Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sama: {
+                black: "#111111", // Bold Black untuk Header dan Aksen Utama
+                brown: "#8C6239", // Aesthetic Bronze Brown untuk aksen dan border
+                brownLight: "#B88E6D", // Soft Sandy Brown untuk hover & detail
+                cream: "#FAF6F0", // Soft Warm Cream lembut sebagai pondasi UI
+                creamDeep: "#F2EBE1", // Cream tonal lebih dalam untuk kedalaman visual
+                neutral: "#6B5E59", // Muted Umber untuk teks sekunder
+              },
+            },
+            fontFamily: {
+              serif: ['"Bodoni Moda"', "serif"],
+              sans: ['"Manrope"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: "Manrope", sans-serif;
+        background-color: #faf6f0; /* Soft Warm Cream */
+        color: #111111; /* Bold Black text */
+        scroll-behavior: smooth;
+      }
+
+      .serif-display {
+        font-family: "Bodoni Moda", serif;
+        letter-spacing: -0.02em;
+      }
+
+      /* Premium Aesthetic Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #faf6f0;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #8c6239;
+        border-radius: 10px;
+      }
+
+      /* Tonal Layers & Soft Depth */
+      .tonal-card {
+        background-color: #faf6f0;
+        border: 1px solid rgba(140, 98, 57, 0.25);
+        border-radius: 4px;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .tonal-card:hover {
+        border-color: #8c6239;
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px -10px rgba(140, 98, 57, 0.15);
+      }
+
+      /* Smooth SPA Fade transition */
+      .fade-in {
+        animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.99) translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      /* Header link hover effect */
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: -4px;
+        left: 0;
+        background-color: #8c6239;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Hero Image White Hover Overlay Effect */
+      .hero-img-container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(255, 255, 255, 0);
+        transition: background-color 0.5s ease;
+        z-index: 10;
+        pointer-events: none;
+      }
+      .hero-img-container:hover::before {
+        background-color: rgba(255, 255, 255, 0.25);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col relative overflow-x-hidden">
+    <!-- NAVIGATION BAR (BLACK HEADER) -->
+    <nav
+      class="sticky top-0 z-50 bg-sama-black py-5 transition-all duration-500 shadow-2xl"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center"
+      >
+        <!-- samastudio Logo -->
+        <button
+          onclick="navigateTo('home')"
+          class="flex items-center space-x-3 group text-left"
+        >
+          <div class="relative">
+            <svg
+              class="h-9 w-9 text-sama-brown transition-transform duration-1000 group-hover:rotate-180"
+              viewBox="0 0 100 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M50 10C50 10 30 40 30 60C30 75 40 85 50 85C60 85 70 75 70 60C70 40 50 10 50 10Z"
+                fill="currentColor"
+                fill-opacity="0.2"
+              />
+              <circle
+                cx="50"
+                cy="55"
+                r="15"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M50 25V40M40 55H25M75 55H60M50 70V85"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <span
+              class="serif-display text-2xl font-bold tracking-tight text-sama-cream lowercase"
+              >samastudio</span
+            >
+            <span
+              class="block text-[7px] uppercase tracking-[0.4em] text-sama-brown font-bold"
+              >Sanctuary of Somatic</span
+            >
+          </div>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="hidden md:flex items-center space-x-10">
+          <a
+            href="#about"
+            onclick="
+              navigateTo('home');
+              setTimeout(
+                () =>
+                  document
+                    .getElementById('about')
+                    ?.scrollIntoView({ behavior: 'smooth' }),
+                150,
+              );
+            "
+            class="nav-link text-[10px] font-bold uppercase tracking-[0.2em] text-sama-cream/70 hover:text-sama-brown transition-colors"
+            >Filosofi</a
+          >
+          <a
+            href="#facilities"
+            onclick="
+              navigateTo('home');
+              setTimeout(
+                () =>
+                  document
+                    .getElementById('facilities')
+                    ?.scrollIntoView({ behavior: 'smooth' }),
+                150,
+              );
+            "
+            class="nav-link text-[10px] font-bold uppercase tracking-[0.2em] text-sama-cream/70 hover:text-sama-brown transition-colors"
+            >Fasilitas</a
+          >
+          <a
+            href="#schedule"
+            onclick="
+              navigateTo('home');
+              setTimeout(
+                () =>
+                  document
+                    .getElementById('schedule')
+                    ?.scrollIntoView({ behavior: 'smooth' }),
+                150,
+              );
+            "
+            class="nav-link text-[10px] font-bold uppercase tracking-[0.2em] text-sama-cream/70 hover:text-sama-brown transition-colors"
+            >Jadwal Kelas</a
+          >
+          <a
+            href="#gallery"
+            onclick="
+              navigateTo('home');
+              setTimeout(
+                () =>
+                  document
+                    .getElementById('gallery')
+                    ?.scrollIntoView({ behavior: 'smooth' }),
+                150,
+              );
+            "
+            class="nav-link text-[10px] font-bold uppercase tracking-[0.2em] text-sama-cream/70 hover:text-sama-brown transition-colors"
+            >Galeri</a
+          >
+          <a
+            href="#trainers"
+            onclick="
+              navigateTo('home');
+              setTimeout(
+                () =>
+                  document
+                    .getElementById('trainers')
+                    ?.scrollIntoView({ behavior: 'smooth' }),
+                150,
+              );
+            "
+            class="nav-link text-[10px] font-bold uppercase tracking-[0.2em] text-sama-cream/70 hover:text-sama-brown transition-colors"
+            >Pengajar</a
+          >
+          <a
+            href="#testimonials"
+            onclick="
+              navigateTo('home');
+              setTimeout(
+                () =>
+                  document
+                    .getElementById('testimonials')
+                    ?.scrollIntoView({ behavior: 'smooth' }),
+                150,
+              );
+            "
+            class="nav-link text-[10px] font-bold uppercase tracking-[0.2em] text-sama-cream/70 hover:text-sama-brown transition-colors"
+            >Testimoni</a
+          >
+        </div>
+
+        <!-- Portal State Actions -->
+        <div class="flex items-center space-x-5">
+          <div id="nav-user-status" class="hidden text-right">
+            <span
+              id="nav-username"
+              class="block text-xs font-bold text-sama-cream"
+              >Sarah Connor</span
+            >
+            <span
+              id="nav-userrole"
+              class="block text-[8px] uppercase tracking-wider text-sama-brown font-bold"
+              >Anggota Terverifikasi</span
+            >
+          </div>
+          <button
+            id="nav-portal-btn"
+            onclick="navigateTo('login')"
+            class="bg-sama-brown text-sama-black hover:bg-sama-cream px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest rounded-[2px] transition-all duration-300"
+          >
+            Portal
+          </button>
+          <button
+            id="nav-logout-btn"
+            onclick="logout()"
+            class="hidden text-sama-cream/40 hover:text-rose-400 px-2 py-2 transition-all"
+            title="Keluar sesi"
+          >
+            <i class="fa-solid fa-power-off text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- GLOBAL TOAST NOTIFIER -->
+    <div
+      id="toast-container"
+      class="fixed top-28 right-8 z-[60] pointer-events-none flex flex-col space-y-3"
+    ></div>
+
+    <!-- MAIN APP CANVAS -->
+    <main class="flex-grow">
+      <!-- ==================== VIEW 1: HOME ==================== -->
+      <section id="view-home" class="fade-in">
+        <!-- SECTION 1: HERO (dengan efek hover putih mewah) -->
+        <div
+          class="max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-24 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center"
+        >
+          <div class="lg:col-span-6 space-y-8">
+            <div
+              class="inline-flex items-center space-x-3 bg-sama-black text-sama-brown px-4 py-1.5 rounded-full"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-sama-brown animate-pulse"
+              ></span>
+              <span class="text-[9px] uppercase tracking-widest font-black"
+                >Arsitektur Kebugaran Privat</span
+              >
+            </div>
+            <h1
+              class="serif-display text-5xl md:text-7xl lg:text-8xl font-light leading-[0.95] text-sama-black"
+            >
+              Ketenteraman <br /><span
+                class="italic font-normal text-sama-brown"
+                >jiwa & raga.</span
+              >
+            </h1>
+            <p
+              class="text-sama-neutral text-sm md:text-base max-w-lg leading-relaxed font-light"
+            >
+              Di **samastudio**, kami menciptakan keheningan visual dan somatis.
+              Sanctuary kami merupakan ruang dialog antara garis arsitektur
+              modern yang tegas, kehangatan tekstur alami bumi, serta ketenangan
+              napas dari yoga leluhur.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+              <button
+                onclick="navigateTo('login')"
+                class="bg-sama-black text-sama-cream px-8 py-3.5 text-[10px] font-bold uppercase tracking-widest rounded-[2px] hover:bg-sama-brown hover:text-sama-black transition-all"
+              >
+                Masuk Portal Anggota
+              </button>
+              <button
+                onclick="
+                  document
+                    .getElementById('schedule')
+                    ?.scrollIntoView({ behavior: 'smooth' })
+                "
+                class="border border-sama-black text-sama-black px-8 py-3.5 text-[10px] font-bold uppercase tracking-widest rounded-[2px] hover:bg-sama-black hover:text-sama-cream transition-all"
+              >
+                Lihat Jadwal Hari Ini
+              </button>
+            </div>
+          </div>
+
+          <!-- Featured Hero Visual Frame (dengan hover putih) -->
+          <div class="lg:col-span-6">
+            <div
+              class="relative hero-img-container overflow-hidden rounded-[4px] border border-sama-brown/30 shadow-xl group aspect-[16/10] bg-sama-creamDeep cursor-pointer"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1200&q=80"
+                alt="Sama Studio Zen Meditation"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                onerror="
+                  this.src =
+                    'https://placehold.co/1200x800/8C6239/FAF6F0?text=Sama+Sanctuary'
+                "
+              />
+              <!-- Desaturate filter that brightens/veils on hover -->
+              <div
+                class="absolute inset-0 bg-white/0 group-hover:bg-white/20 transition-all duration-500 flex items-center justify-center"
+              >
+                <span
+                  class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-sama-black/90 text-sama-cream text-[10px] font-black uppercase tracking-[0.3em] py-3 px-6 rounded-[2px]"
+                >
+                  Tarik Napas Dalam <i class="fa-solid fa-wind ml-2"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CORE PHILOSOPHY BRIEF -->
+        <div
+          id="about"
+          class="bg-sama-black text-sama-cream py-20 border-y border-sama-brown/10"
+        >
+          <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+            <div class="max-w-3xl mx-auto mb-16 space-y-4">
+              <h2 class="serif-display text-4xl md:text-5xl font-light">
+                Pondasi Esensial samastudio
+              </h2>
+              <div class="w-16 h-[1px] bg-sama-brown mx-auto"></div>
+              <p
+                class="text-[9px] uppercase tracking-[0.3em] text-sama-brown font-bold"
+              >
+                Penyelarasan Biologis & Mental Terarah
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
+              <div class="space-y-4 border-l border-sama-brown/30 pl-6">
+                <span class="serif-display text-4xl text-sama-brown font-light"
+                  >I</span
+                >
+                <h4 class="serif-display text-xl text-sama-cream">
+                  Restorasi Otot & Sendi
+                </h4>
+                <p
+                  class="text-xs text-sama-cream/60 leading-relaxed font-light"
+                >
+                  Struktur Vinyasa yang dirancang khusus untuk memperbaiki
+                  kelelahan postural modern dan ketidakseimbangan anatomi tubuh.
+                </p>
+              </div>
+              <div class="space-y-4 border-l border-sama-brown/30 pl-6">
+                <span class="serif-display text-4xl text-sama-brown font-light"
+                  >II</span
+                >
+                <h4 class="serif-display text-xl text-sama-cream">
+                  Imersi Akustik Somatik
+                </h4>
+                <p
+                  class="text-xs text-sama-cream/60 leading-relaxed font-light"
+                >
+                  Memanfaatkan frekuensi resonansi alami dari gong perunggu dan
+                  mangkuk kristal untuk menenangkan sistem saraf simpatik dengan
+                  instan.
+                </p>
+              </div>
+              <div class="space-y-4 border-l border-sama-brown/30 pl-6">
+                <span class="serif-display text-4xl text-sama-brown font-light"
+                  >III</span
+                >
+                <h4 class="serif-display text-xl text-sama-cream">
+                  Detoksifikasi Termal
+                </h4>
+                <p
+                  class="text-xs text-sama-cream/60 leading-relaxed font-light"
+                >
+                  Integrasi teknologi pemanas inframerah ke dalam arsitektur
+                  studio untuk membantu perbaikan sel mendalam dan pembersihan
+                  racun tubuh.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: FASILITAS (Menampilkan 6 gambar fasilitas) -->
+        <div id="facilities" class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <span
+              class="text-[9px] uppercase tracking-[0.3em] text-sama-brown font-black block"
+              >Fasilitas Eksklusif</span
+            >
+            <h2 class="serif-display text-4xl md:text-5xl font-light">
+              Arsitektur Ketenangan
+            </h2>
+            <p class="text-xs text-sama-neutral font-light">
+              Sistem ruang terapeutik kami dirancang secara cermat untuk
+              memastikan kenyamanan fisik dan kebebasan mental yang maksimal.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Fasilitas 1 -->
+            <div class="tonal-card overflow-hidden bg-white">
+              <div class="aspect-video w-full overflow-hidden relative">
+                <img
+                  src="https://images.unsplash.com/photo-1519697991202-ec7c9a626242?auto=format&fit=crop&w=600&q=80"
+                  alt="Somatic Infrared Suite"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <h4 class="serif-display text-lg font-bold text-sama-black">
+                  Infrared Heating Suite
+                </h4>
+                <p class="text-xs text-sama-neutral leading-relaxed">
+                  Ruang yoga bertemperatur hangat terkontrol menggunakan pemanas
+                  inframerah gelombang jauh untuk detoksifikasi seluler.
+                </p>
+              </div>
+            </div>
+
+            <!-- Fasilitas 2 -->
+            <div class="tonal-card overflow-hidden bg-white">
+              <div class="aspect-video w-full overflow-hidden relative">
+                <img
+                  src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80"
+                  alt="Main Shala Area"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <h4 class="serif-display text-lg font-bold text-sama-black">
+                  Main Somatic Shala
+                </h4>
+                <p class="text-xs text-sama-neutral leading-relaxed">
+                  Aula utama bernuansa kayu alami dengan sirkulasi udara bersih
+                  terfilter harian, tanpa polusi suara luar.
+                </p>
+              </div>
+            </div>
+
+            <!-- Fasilitas 3 -->
+            <div class="tonal-card overflow-hidden bg-white">
+              <div class="aspect-video w-full overflow-hidden relative">
+                <img
+                  src="https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=600&q=80"
+                  alt="Sound Healing Lounge"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <h4 class="serif-display text-lg font-bold text-sama-black">
+                  Acoustic Resonance Chamber
+                </h4>
+                <p class="text-xs text-sama-neutral leading-relaxed">
+                  Kamar khusus dengan struktur dinding kedap suara yang
+                  dioptimalkan untuk terapi frekuensi mangkuk suara kristal.
+                </p>
+              </div>
+            </div>
+
+            <!-- Fasilitas 4 -->
+            <div class="tonal-card overflow-hidden bg-white">
+              <div class="aspect-video w-full overflow-hidden relative">
+                <img
+                  src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80"
+                  alt="Organic Tea Lounge"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <h4 class="serif-display text-lg font-bold text-sama-black">
+                  Herbal & Tea Apothecary
+                </h4>
+                <p class="text-xs text-sama-neutral leading-relaxed">
+                  Area bersantai setelah sesi latihan, menyajikan ramuan teh
+                  herbal organik hangat untuk penyeimbang metabolisme.
+                </p>
+              </div>
+            </div>
+
+            <!-- Fasilitas 5 -->
+            <div class="tonal-card overflow-hidden bg-white">
+              <div class="aspect-video w-full overflow-hidden relative">
+                <img
+                  src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80"
+                  alt="Private Therapy Room"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <h4 class="serif-display text-lg font-bold text-sama-black">
+                  Private Alignment Suite
+                </h4>
+                <p class="text-xs text-sama-neutral leading-relaxed">
+                  Klinik konsultasi dan pemetaan postural privat satu lawan satu
+                  bersama Master Trainer sebelum memulai program intensif.
+                </p>
+              </div>
+            </div>
+
+            <!-- Fasilitas 6 -->
+            <div class="tonal-card overflow-hidden bg-white">
+              <div class="aspect-video w-full overflow-hidden relative">
+                <img
+                  src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80"
+                  alt="Zen Stone Garden"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <h4 class="serif-display text-lg font-bold text-sama-black">
+                  Zen Reflection Garden
+                </h4>
+                <p class="text-xs text-sama-neutral leading-relaxed">
+                  Taman batu luar ruangan bernuansa Jepang untuk integrasi
+                  mental pasca-meditasi di bawah pohon bambu rindang.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: CLASS SCHEDULE (Jadwal kelas aktif berbentuk kartu) -->
+        <div
+          id="schedule"
+          class="py-24 bg-sama-creamDeep/40 border-t border-sama-brown/10"
+        >
+          <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div
+              class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6"
+            >
+              <div class="space-y-4">
+                <span
+                  class="text-[9px] uppercase tracking-[0.3em] text-sama-brown font-black block"
+                  >Konfirmasi Kehadiran</span
+                >
+                <h2
+                  class="serif-display text-4xl md:text-5xl font-light text-sama-black underline decoration-sama-brown decoration-1 underline-offset-8"
+                >
+                  Jadwal Kelas Aktif
+                </h2>
+                <p
+                  class="text-xs text-sama-neutral font-bold uppercase tracking-widest"
+                >
+                  Alur Penyelarasan Energi Hari Ini
+                </p>
+              </div>
+              <div class="text-left md:text-right">
+                <span
+                  class="text-[10px] text-sama-neutral font-light italic block"
+                  >* Reservasi ditutup 1 jam sebelum sesi dimulai.</span
+                >
+                <span
+                  class="text-[10px] text-sama-brown font-bold uppercase tracking-widest block mt-1"
+                  ><i class="fa-solid fa-circle-info mr-1"></i> Kapasitas
+                  Maksimal 8 Member per Sesi</span
+                >
+              </div>
+            </div>
+
+            <!-- GRID KARTU KELAS -->
+            <div
+              id="home-classes-grid"
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+            >
+              <!-- Dynamic class cards will be injected here via javascript on load -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: GALERI KEGIATAN (Menampilkan 6 gambar kegiatan) -->
+        <div id="gallery" class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <span
+              class="text-[9px] uppercase tracking-[0.3em] text-sama-brown font-black block"
+              >Momen Keheningan</span
+            >
+            <h2
+              class="serif-display text-4xl md:text-5xl font-light text-sama-black"
+            >
+              Galeri Aktivitas
+            </h2>
+            <p class="text-xs text-sama-neutral font-light">
+              Setiap embusan napas, keselarasan asana, dan resonansi ketukan
+              terekam indah dalam keseharian di samastudio.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Galeri 1 -->
+            <div
+              class="group relative overflow-hidden rounded-[4px] aspect-square bg-sama-creamDeep border border-sama-brown/10"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80"
+                alt="Asana Restoratif"
+                class="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-sama-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-sama-cream"
+              >
+                <span
+                  class="text-[9px] uppercase tracking-widest text-sama-brown font-black mb-1"
+                  >Hatha Flow</span
+                >
+                <h5 class="serif-display text-lg">
+                  Penyelarasan Tubuh Seimbang
+                </h5>
+              </div>
+            </div>
+
+            <!-- Galeri 2 -->
+            <div
+              class="group relative overflow-hidden rounded-[4px] aspect-square bg-sama-creamDeep border border-sama-brown/10"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1602192103300-47e66756152e?auto=format&fit=crop&w=500&q=80"
+                alt="Terapi Suara"
+                class="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-sama-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-sama-cream"
+              >
+                <span
+                  class="text-[9px] uppercase tracking-widest text-sama-brown font-black mb-1"
+                  >Acoustic Somatic</span
+                >
+                <h5 class="serif-display text-lg">
+                  Meditasi Resonansi Sound Bath
+                </h5>
+              </div>
+            </div>
+
+            <!-- Galeri 3 -->
+            <div
+              class="group relative overflow-hidden rounded-[4px] aspect-square bg-sama-creamDeep border border-sama-brown/10"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1512438248247-f0f2a5a8b7f0?auto=format&fit=crop&w=500&q=80"
+                alt="Pranayama Pernapasan"
+                class="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-sama-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-sama-cream"
+              >
+                <span
+                  class="text-[9px] uppercase tracking-widest text-sama-brown font-black mb-1"
+                  >Pranayama Breathwork</span
+                >
+                <h5 class="serif-display text-lg">
+                  Kekuatan Aliran Napas Prana
+                </h5>
+              </div>
+            </div>
+
+            <!-- Galeri 4 -->
+            <div
+              class="group relative overflow-hidden rounded-[4px] aspect-square bg-sama-creamDeep border border-sama-brown/10"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cdf9?auto=format&fit=crop&w=500&q=80"
+                alt="Ritual Teh Zen"
+                class="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-sama-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-sama-cream"
+              >
+                <span
+                  class="text-[9px] uppercase tracking-widest text-sama-brown font-black mb-1"
+                  >Tea Ceremony</span
+                >
+                <h5 class="serif-display text-lg">
+                  Harmoni Daun Herbal Setelah Sesi
+                </h5>
+              </div>
+            </div>
+
+            <!-- Galeri 5 -->
+            <div
+              class="group relative overflow-hidden rounded-[4px] aspect-square bg-sama-creamDeep border border-sama-brown/10"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80"
+                alt="Komunitas Yoga"
+                class="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-sama-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-sama-cream"
+              >
+                <span
+                  class="text-[9px] uppercase tracking-widest text-sama-brown font-black mb-1"
+                  >Sangha Community</span
+                >
+                <h5 class="serif-display text-lg">
+                  Diskusi Ringan & Berbagi Energi
+                </h5>
+              </div>
+            </div>
+
+            <!-- Galeri 6 -->
+            <div
+              class="group relative overflow-hidden rounded-[4px] aspect-square bg-sama-creamDeep border border-sama-brown/10"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=500&q=80"
+                alt="Koreksi Postur"
+                class="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-sama-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-sama-cream"
+              >
+                <span
+                  class="text-[9px] uppercase tracking-widest text-sama-brown font-black mb-1"
+                  >Alignment Private</span
+                >
+                <h5 class="serif-display text-lg">
+                  Bimbingan Penyesuaian Pose Mikro
+                </h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5: TRAINERS (Menampilkan trainer foto bulat & spesialis) -->
+        <div
+          id="trainers"
+          class="py-24 bg-sama-black text-sama-cream border-t border-sama-brown/20"
+        >
+          <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+              <span
+                class="text-[9px] uppercase tracking-[0.3em] text-sama-brown font-black block"
+                >Panduan Guru Terakreditasi</span
+              >
+              <h2 class="serif-display text-4xl md:text-5xl font-light">
+                Para Master Pengajar
+              </h2>
+              <p class="text-xs text-sama-cream/60 font-light">
+                Setiap praktisi kami memegang lisensi internasional dan
+                mendedikasikan hidup untuk kedalaman sains fisik serta meditasi
+                holistik.
+              </p>
+            </div>
+
+            <div
+              class="grid grid-cols-1 md:grid-cols-3 gap-16 max-w-5xl mx-auto text-center"
+            >
+              <!-- Trainer 1 -->
+              <div class="space-y-6">
+                <div
+                  class="relative w-44 h-44 mx-auto rounded-full overflow-hidden border-2 border-sama-brown p-1 bg-sama-black"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80"
+                    alt="Guru Ananda"
+                    class="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+                <div class="space-y-2">
+                  <h4
+                    class="serif-display text-2xl font-normal text-sama-cream"
+                  >
+                    Guru Ananda
+                  </h4>
+                  <span
+                    class="inline-block bg-sama-brown/20 text-sama-brown text-[8px] font-black uppercase tracking-widest px-3 py-1 rounded-full"
+                    >Spesialis Somatik & Anatomi Hatha</span
+                  >
+                  <p
+                    class="text-xs text-sama-cream/50 leading-relaxed max-w-xs mx-auto font-light"
+                  >
+                    Membantu perbaikan cedera punggung, reposisi postur tulang
+                    belakang, serta restorasi biomekanika sendi.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Trainer 2 -->
+              <div class="space-y-6">
+                <div
+                  class="relative w-44 h-44 mx-auto rounded-full overflow-hidden border-2 border-sama-brown p-1 bg-sama-black"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+                    alt="Guru Dev"
+                    class="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+                <div class="space-y-2">
+                  <h4
+                    class="serif-display text-2xl font-normal text-sama-cream"
+                  >
+                    Guru Dev
+                  </h4>
+                  <span
+                    class="inline-block bg-sama-brown/20 text-sama-brown text-[8px] font-black uppercase tracking-widest px-3 py-1 rounded-full"
+                    >Spesialis Kundalini & Sound Healing</span
+                  >
+                  <p
+                    class="text-xs text-sama-cream/50 leading-relaxed max-w-xs mx-auto font-light"
+                  >
+                    Ahli dalam memanipulasi vibrasi suara kristal untuk
+                    stimulasi otak dalam melepaskan sisa depresi mental.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Trainer 3 -->
+              <div class="space-y-6">
+                <div
+                  class="relative w-44 h-44 mx-auto rounded-full overflow-hidden border-2 border-sama-brown p-1 bg-sama-black"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80"
+                    alt="Guru Sita"
+                    class="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+                <div class="space-y-2">
+                  <h4
+                    class="serif-display text-2xl font-normal text-sama-cream"
+                  >
+                    Guru Sita
+                  </h4>
+                  <span
+                    class="inline-block bg-sama-brown/20 text-sama-brown text-[8px] font-black uppercase tracking-widest px-3 py-1 rounded-full"
+                    >Spesialis Vinyasa Flow & Pranayama</span
+                  >
+                  <p
+                    class="text-xs text-sama-cream/50 leading-relaxed max-w-xs mx-auto font-light"
+                  >
+                    Memandu ritme gerakan dinamis berbasis kelenturan otot tubuh
+                    yang diintegrasikan dengan teknik pernapasan.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 6: TESTIMONI (Bahasa Indonesia) -->
+        <div id="testimonials" class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <span
+              class="text-[9px] uppercase tracking-[0.3em] text-sama-brown font-black block"
+              >Kata Mereka</span
+            >
+            <h2
+              class="serif-display text-4xl md:text-5xl font-light text-sama-black"
+            >
+              Cerita Tentang Keheningan
+            </h2>
+            <p class="text-xs text-sama-neutral font-light">
+              Bagaimana samastudio membantu mentransformasikan kesehatan fisik
+              dan menjernihkan kecemasan batin para member.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Testimoni 1 -->
+            <div
+              class="tonal-card p-10 bg-white space-y-6 flex flex-col justify-between"
+            >
+              <p
+                class="text-xs text-sama-neutral italic leading-relaxed font-light"
+              >
+                "Sebelumnya saya sering merasa lelah di bahu karena jam kerja
+                kantor yang sangat panjang. Setelah mengikuti kelas Postural
+                Alignment di samastudio secara berkala, tubuh terasa jauh lebih
+                tegak dan pernapasan saya menjadi jauh lebih dalam. Studio ini
+                sungguh menenangkan batin."
+              </p>
+              <div
+                class="flex items-center space-x-4 border-t border-sama-brown/10 pt-4"
+              >
+                <div
+                  class="w-10 h-10 rounded-full overflow-hidden bg-sama-creamDeep"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                    alt="Sarah Connor"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-sama-black"
+                    >Sarah Connor</span
+                  >
+                  <span
+                    class="block text-[8px] uppercase tracking-wider text-sama-brown font-bold"
+                    >Anggota Aktif (Sattva)</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimoni 2 -->
+            <div
+              class="tonal-card p-10 bg-white space-y-6 flex flex-col justify-between"
+            >
+              <p
+                class="text-xs text-sama-neutral italic leading-relaxed font-light"
+              >
+                "Sesi Sacred Resonance Gong adalah pengalaman meditatif paling
+                luar biasa yang pernah saya coba. Resonansi suara perunggunya
+                sungguh membuat pikiran langsung kosong dari segala tumpukan
+                masalah. Layanan kebersihan dan suasana minimalisnya juara!"
+              </p>
+              <div
+                class="flex items-center space-x-4 border-t border-sama-brown/10 pt-4"
+              >
+                <div
+                  class="w-10 h-10 rounded-full overflow-hidden bg-sama-creamDeep"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                    alt="Aris Setiawan"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-sama-black"
+                    >Aris Setiawan</span
+                  >
+                  <span
+                    class="block text-[8px] uppercase tracking-wider text-sama-brown font-bold"
+                    >Anggota VIP (Luxe Cocoon)</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimoni 3 -->
+            <div
+              class="tonal-card p-10 bg-white space-y-6 flex flex-col justify-between"
+            >
+              <p
+                class="text-xs text-sama-neutral italic leading-relaxed font-light"
+              >
+                "Sebagai seorang atlet, pemulihan otot adalah segalanya. Terapi
+                sauna inframerah dipadu dengan bimbingan asana yoga yang presisi
+                di samastudio sangat mempercepat pemulihan persendian saya yang
+                cedera. Sangat eksklusif dan privat."
+              </p>
+              <div
+                class="flex items-center space-x-4 border-t border-sama-brown/10 pt-4"
+              >
+                <div
+                  class="w-10 h-10 rounded-full overflow-hidden bg-sama-creamDeep"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=100&q=80"
+                    alt="Dian Paramitha"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-sama-black"
+                    >Dian Paramitha</span
+                  >
+                  <span
+                    class="block text-[8px] uppercase tracking-wider text-sama-brown font-bold"
+                    >Anggota Terdaftar</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIERED MEMBERSHIP PLAN PREVIEW -->
+        <div
+          id="membership"
+          class="py-24 bg-sama-creamDeep/30 border-t border-sama-brown/10"
+        >
+          <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+            <div class="max-w-2xl mx-auto mb-16 space-y-4">
+              <span
+                class="text-[9px] uppercase tracking-[0.3em] text-sama-brown font-black block"
+                >Paket Keanggotaan</span
+              >
+              <h2 class="serif-display text-4xl md:text-5xl font-light">
+                Menjadi Bagian dari Sanctuari
+              </h2>
+              <p class="text-xs text-sama-neutral font-light">
+                Kuota pendaftaran dibatasi ketat setiap musim guna menjaga
+                kualitas interaksi, ruang gerak, dan keheningan suasana.
+              </p>
+            </div>
+
+            <div
+              class="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-4xl mx-auto text-left"
+            >
+              <!-- Sattva Session (Black Card) -->
+              <div
+                class="bg-sama-black text-sama-cream rounded-[4px] p-10 border border-sama-brown/20 relative overflow-hidden h-[460px] flex flex-col justify-between group shadow-2xl"
+              >
+                <div class="z-10 flex justify-between items-start">
+                  <div>
+                    <span
+                      class="text-[8px] uppercase tracking-[0.4em] text-sama-brown font-bold"
+                      >Siklus Bulanan Emas</span
+                    >
+                    <h3
+                      class="serif-display text-3xl font-light text-sama-brown mt-1"
+                    >
+                      Sattva Session
+                    </h3>
+                  </div>
+                  <span class="serif-display italic text-sama-brown/50 text-sm"
+                    >samastudio</span
+                  >
+                </div>
+                <div class="z-10">
+                  <p
+                    class="text-xs text-sama-cream/60 leading-loose max-w-xs font-light mb-8"
+                  >
+                    Reservasi tak terbatas ke semua kelas harian reguler,
+                    prioritas daftar tunggu kelas populer, serta akses gratis ke
+                    Herbal Tea Lounge harian.
+                  </p>
+                  <div class="flex items-baseline space-x-2">
+                    <span class="serif-display text-4xl font-bold"
+                      >Rp 1.800.000</span
+                    >
+                    <span
+                      class="text-[9px] text-sama-brown uppercase font-bold tracking-widest"
+                      >/ bulan</span
+                    >
+                  </div>
+                </div>
+                <button
+                  onclick="navigateTo('login')"
+                  class="z-10 bg-sama-brown text-sama-black w-full py-3.5 text-[9px] font-bold uppercase tracking-[0.3em] hover:bg-sama-cream hover:text-sama-black transition-all rounded-[2px]"
+                >
+                  Daftar Sekarang
+                </button>
+              </div>
+
+              <!-- Luxe Cocoon (Deep Black/Brown Accent) -->
+              <div
+                class="bg-[#0A0A0A] text-sama-cream rounded-[4px] p-10 border border-sama-brown/50 relative overflow-hidden h-[460px] flex flex-col justify-between group shadow-2xl"
+              >
+                <div class="z-10 flex justify-between items-start">
+                  <div>
+                    <span
+                      class="text-[8px] uppercase tracking-[0.4em] text-sama-brown font-bold"
+                      >Siklus VIP Tanpa Batas</span
+                    >
+                    <h3
+                      class="serif-display text-3xl font-light text-sama-brown mt-1"
+                    >
+                      Luxe Cocoon
+                    </h3>
+                  </div>
+                  <div
+                    class="bg-sama-brown text-sama-black px-3 py-1 rounded-full text-[7px] font-black uppercase tracking-widest"
+                  >
+                    Akses VIP
+                  </div>
+                </div>
+                <div class="z-10">
+                  <p
+                    class="text-xs text-sama-cream/60 leading-loose max-w-xs font-light mb-8"
+                  >
+                    Semua benefit Sattva ditambah akses bebas Infrared Suite,
+                    diagnosa postural bi-weekly khusus, linen handuk mandi
+                    bersih siap pakai, dan air alkali terstruktur.
+                  </p>
+                  <div class="flex items-baseline space-x-2">
+                    <span class="serif-display text-4xl font-bold"
+                      >Rp 3.400.000</span
+                    >
+                    <span
+                      class="text-[9px] text-sama-brown uppercase font-bold tracking-widest"
+                      >/ bulan</span
+                    >
+                  </div>
+                </div>
+                <button
+                  onclick="navigateTo('login')"
+                  class="z-10 border border-sama-brown text-sama-brown w-full py-3.5 text-[9px] font-bold uppercase tracking-[0.3em] hover:bg-sama-brown hover:text-sama-black transition-all rounded-[2px]"
+                >
+                  Ajukan Akses VIP
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: LOGIN PORTAL ==================== -->
+      <section
+        id="view-login"
+        class="hidden fade-in py-16 min-h-[85vh] flex items-center justify-center"
+      >
+        <div
+          class="max-w-md w-full mx-6 bg-sama-cream rounded-[4px] border border-sama-brown/40 p-10 relative overflow-hidden shadow-2xl"
+        >
+          <!-- Branding watermark -->
+          <div
+            class="absolute -right-10 -top-10 opacity-[0.03] text-sama-black pointer-events-none"
+          >
+            <svg class="h-64 w-64" viewBox="0 0 100 100" fill="currentColor">
+              <path
+                d="M50 10C50 10 30 40 30 60C30 75 40 85 50 85C60 85 70 75 70 60C70 40 50 10 50 10Z"
+              />
+            </svg>
+          </div>
+
+          <div class="text-center mb-10 space-y-3">
+            <span
+              class="text-[9px] uppercase tracking-[0.4em] text-sama-brown font-black"
+              >Gerbang Autentikasi</span
+            >
+            <h2 class="serif-display text-4xl font-light text-sama-black">
+              Masuk Portal
+            </h2>
+            <p class="text-[11px] text-sama-neutral font-light">
+              Akses catatan rekam medis postural, riwayat pemesanan & program
+              bimbingan yoga Anda.
+            </p>
+          </div>
+
+          <!-- Simulation Quickbox -->
+          <div
+            class="bg-sama-black p-6 rounded-[2px] mb-8 border border-sama-brown/30"
+          >
+            <p
+              class="text-[8px] uppercase tracking-widest text-sama-brown font-bold mb-4 text-center underline underline-offset-4"
+            >
+              Developer Simulation Quick-Fill (Klik Cepat)
+            </p>
+            <div class="grid grid-cols-3 gap-3">
+              <button
+                onclick="presetLogin('member')"
+                class="bg-transparent border border-sama-brown/40 hover:border-sama-brown text-[9px] py-2.5 rounded-[2px] font-bold text-sama-cream/60 hover:text-sama-cream transition-all"
+              >
+                Member
+              </button>
+              <button
+                onclick="presetLogin('trainer')"
+                class="bg-transparent border border-sama-brown/40 hover:border-sama-brown text-[9px] py-2.5 rounded-[2px] font-bold text-sama-cream/60 hover:text-sama-cream transition-all"
+              >
+                Trainer
+              </button>
+              <button
+                onclick="presetLogin('admin')"
+                class="bg-transparent border border-sama-brown/40 hover:border-sama-brown text-[9px] py-2.5 rounded-[2px] font-bold text-sama-cream/60 hover:text-sama-cream transition-all"
+              >
+                Admin
+              </button>
+            </div>
+          </div>
+
+          <form
+            id="login-form"
+            onsubmit="handleLoginSubmit(event)"
+            class="space-y-7"
+          >
+            <div class="relative">
+              <label
+                class="block text-[10px] uppercase tracking-widest text-sama-neutral mb-2 font-bold"
+                >Email Terdaftar</label
+              >
+              <input
+                id="login-email"
+                type="email"
+                required
+                placeholder="nama@samastudio.com"
+                class="w-full bg-transparent border-b border-sama-brown/40 focus:border-sama-black py-3 px-1 outline-none text-sm transition-all font-light placeholder-sama-neutral/30"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-[10px] uppercase tracking-widest text-sama-neutral mb-2 font-bold"
+                >Kata Sandi Rahasia</label
+              >
+              <input
+                id="login-password"
+                type="password"
+                required
+                placeholder="••••••••"
+                class="w-full bg-transparent border-b border-sama-brown/40 focus:border-sama-black py-3 px-1 outline-none text-sm transition-all font-light placeholder-sama-neutral/30"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-sama-black text-sama-brown py-4 text-xs font-bold uppercase tracking-widest rounded-[2px] hover:bg-sama-brown hover:text-sama-black transition-all mt-4"
+            >
+              Kirim Autentikasi
+            </button>
+          </form>
+
+          <div class="mt-10 text-center">
+            <button
+              onclick="navigateTo('home')"
+              class="text-sama-neutral hover:text-sama-black text-[9px] font-bold uppercase tracking-widest flex items-center justify-center space-x-2 mx-auto transition-all"
+            >
+              <i class="fa-solid fa-long-arrow-left"></i>
+              <span>Kembali Ke Beranda</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: MEMBER DASHBOARD ==================== -->
+      <section
+        id="view-member"
+        class="hidden fade-in py-16 max-w-7xl mx-auto px-6 md:px-12"
+      >
+        <!-- User Header (Black/Cream Contrast) -->
+        <div
+          class="bg-sama-black p-10 rounded-[4px] flex flex-col md:flex-row justify-between items-center mb-12 border-b-4 border-sama-brown shadow-2xl"
+        >
+          <div>
+            <span
+              class="text-[10px] uppercase tracking-[0.3em] text-sama-brown font-black block mb-2"
+              >Workspace Member samastudio</span
+            >
+            <h2
+              class="serif-display text-4xl md:text-5xl font-light text-sama-cream"
+            >
+              Selamat Datang,
+              <span id="member-display-name" class="italic text-sama-brown"
+                >Sarah Connor</span
+              >
+            </h2>
+          </div>
+          <div class="mt-6 md:mt-0 text-center md:text-right">
+            <span
+              class="block text-[9px] uppercase tracking-widest text-sama-brown font-bold mb-1"
+              >Kunci Identitas Biologis</span
+            >
+            <span
+              class="font-mono text-xs font-bold text-sama-creamDeep/50 px-3 py-1 border border-sama-brown/30 rounded"
+              >#SAMA-408992</span
+            >
+          </div>
+        </div>
+
+        <!-- Member Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Physical Access Mirror -->
+          <div class="lg:col-span-4 space-y-8">
+            <div
+              class="bg-[#0F0F0F] text-sama-cream rounded-[4px] p-8 border border-sama-brown/40 relative overflow-hidden h-60 shadow-xl flex flex-col justify-between"
+            >
+              <div class="flex justify-between items-start z-10">
+                <div>
+                  <span
+                    class="text-[9px] uppercase tracking-[0.4em] text-sama-brown font-bold"
+                    >Ledger Kelas</span
+                  >
+                  <h3
+                    class="serif-display text-xl font-light text-sama-brown mt-1 underline underline-offset-4"
+                  >
+                    Sattva Keyholder
+                  </h3>
+                </div>
+                <span class="serif-display italic text-xs text-sama-brown/40"
+                  >samastudio</span
+                >
+              </div>
+              <div class="z-10">
+                <div class="flex justify-between items-end">
+                  <div class="space-y-1">
+                    <span
+                      class="block text-[8px] uppercase tracking-widest text-sama-cream/40 font-bold"
+                      >Siklus Bulanan</span
+                    >
+                    <span
+                      id="member-remaining-sessions"
+                      class="font-mono text-sm font-bold text-sama-creamDeep"
+                      >10 Sesi Tersisa</span
+                    >
+                  </div>
+                  <div class="text-right">
+                    <span
+                      class="block text-[8px] uppercase tracking-widest text-sama-brown font-bold"
+                      >Somatic XP</span
+                    >
+                    <span class="text-xs font-bold text-sama-brown"
+                      ><i class="fa-solid fa-leaf text-[10px] mr-1"></i>
+                      2.4K</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tonal-card p-8 space-y-5 bg-sama-cream">
+              <h4
+                class="serif-display text-2xl font-light text-sama-black border-b border-sama-brown/20 pb-3"
+              >
+                Fokus Protokol Kesehatan
+              </h4>
+              <div class="space-y-4 text-xs font-medium text-sama-neutral">
+                <div class="flex justify-between items-center">
+                  <span class="font-light">Guru Pendamping:</span
+                  ><span class="text-sama-black font-bold">Guru Ananda</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="font-light">Fokus Utama:</span
+                  ><span class="text-sama-black font-bold"
+                    >Rileksasi Saraf Lumbar</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="font-light">Target Siklus Mingguan:</span
+                  ><span class="text-sama-black font-bold">3 Sesi Asana</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Scheduling Suite -->
+          <div class="lg:col-span-8 space-y-10">
+            <div class="space-y-4">
+              <h3 class="serif-display text-3xl font-light text-sama-black">
+                Sesi Yang Telah Anda Pesan
+              </h3>
+              <div
+                class="border border-sama-brown/20 rounded-[2px] overflow-hidden bg-white shadow-sm"
+              >
+                <table class="w-full text-left border-collapse text-xs">
+                  <tbody
+                    id="member-bookings-tbody"
+                    class="divide-y divide-sama-brown/10"
+                  >
+                    <!-- User bookings -->
+                  </tbody>
+                </table>
+                <div
+                  id="no-bookings-message"
+                  class="hidden p-12 text-center text-sama-neutral"
+                >
+                  <i
+                    class="fa-solid fa-calendar-minus text-2xl mb-4 block text-sama-brown/30"
+                  ></i>
+                  <span class="text-[10px] uppercase font-bold tracking-widest"
+                    >Tidak ada kelas yang dipesan saat ini.</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="serif-display text-3xl font-light text-sama-black">
+                Pesan Sesi Baru
+              </h3>
+              <div class="tonal-card overflow-hidden bg-sama-cream shadow-md">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr
+                        class="bg-sama-black text-sama-brown text-[9px] font-bold uppercase tracking-widest"
+                      >
+                        <th class="py-4 px-6">Waktu & Sesi</th>
+                        <th class="py-4 px-6">Fokus Pelatihan</th>
+                        <th class="py-4 px-6">Master Pengajar</th>
+                        <th class="py-4 px-6 text-right">Opsi Reservasi</th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      id="member-schedule-tbody"
+                      class="divide-y divide-sama-brown/10"
+                    >
+                      <!-- Member scheduling list -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: TRAINER DASHBOARD ==================== -->
+      <section
+        id="view-trainer"
+        class="hidden fade-in py-16 max-w-7xl mx-auto px-6 md:px-12"
+      >
+        <div
+          class="flex flex-col md:flex-row justify-between items-start md:items-end border-b-2 border-sama-brown/30 pb-10 mb-12"
+        >
+          <div>
+            <span
+              class="text-[10px] uppercase tracking-[0.3em] text-sama-brown font-black block mb-2"
+              >Panel Pelatih Master</span
+            >
+            <h2
+              class="serif-display text-4xl md:text-5xl font-light text-sama-black"
+            >
+              Master Suite:
+              <span id="trainer-display-name" class="italic text-sama-brown"
+                >Guru Ananda</span
+              >
+            </h2>
+          </div>
+          <div
+            class="mt-6 md:mt-0 text-[10px] font-bold px-4 py-2 rounded-full bg-sama-black text-sama-brown border border-sama-brown/50 uppercase tracking-widest flex items-center"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-sama-brown mr-3 animate-pulse"
+            ></span
+            >Instructor Verified
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5 space-y-8">
+            <h3 class="serif-display text-3xl font-light text-sama-black">
+              Sesi Yang Saya Pandu
+            </h3>
+            <div class="tonal-card p-8 space-y-6 bg-sama-cream">
+              <div id="trainer-courses-list" class="space-y-6">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+            <div
+              class="bg-sama-black text-sama-brown p-8 rounded-[2px] border-l-4 border-sama-brown shadow-xl"
+            >
+              <span
+                class="text-[9px] uppercase tracking-widest font-black block mb-4 underline"
+                >Kode Etik Keheningan Pengajar</span
+              >
+              <p
+                class="text-xs italic text-sama-cream/60 leading-relaxed font-light"
+              >
+                "Perhatikan sirkulasi napas di dalam ruangan. Selaraskan pose
+                fisik dengan keheningan batin. Catat segala keluhan anatomi atau
+                perkembangan organ vital murid ke dalam rekam medis somatik."
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-8">
+            <h3 class="serif-display text-3xl font-light text-sama-black">
+              Rekam Medis Somatik Anggota
+            </h3>
+            <div
+              class="tonal-card p-10 space-y-8 bg-sama-cream shadow-inner border-dashed border-sama-brown/30"
+            >
+              <div>
+                <label
+                  class="block text-[10px] uppercase tracking-widest text-sama-neutral mb-3 font-black"
+                  >Pilih Profil Anggota Aktif</label
+                >
+                <select
+                  id="trainer-client-select"
+                  onchange="loadSelectedClientNotes()"
+                  class="w-full bg-transparent border-b-2 border-sama-brown/20 focus:border-sama-black py-3 outline-none text-sm font-bold text-sama-black transition-all"
+                >
+                  <!-- Options populated dynamically -->
+                </select>
+              </div>
+              <div
+                class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[10px] font-bold uppercase tracking-widest"
+              >
+                <div class="bg-sama-black text-sama-brown p-5 rounded">
+                  <span class="block text-sama-cream/30 mb-1"
+                    >Status Verifikasi</span
+                  >
+                  <span id="trainer-member-tier" class="text-sama-brown"
+                    >Gold Sattva Tier</span
+                  >
+                </div>
+                <div class="bg-sama-black text-sama-brown p-5 rounded">
+                  <span class="block text-sama-cream/30 mb-1"
+                    >Program Utama</span
+                  >
+                  <span
+                    id="trainer-member-last-attendance"
+                    class="text-sama-brown"
+                    >Nervous Release</span
+                  >
+                </div>
+              </div>
+              <div>
+                <label
+                  class="block text-[10px] uppercase tracking-widest text-sama-neutral mb-3 font-black font-bold"
+                  >Catatan Diagnosa & Perkembangan Posisi</label
+                >
+                <textarea
+                  id="trainer-client-notes"
+                  rows="6"
+                  placeholder="Masukkan keluhan postural, kemampuan menahan napas, atau penyesuaian tubuh yang dilakukan..."
+                  class="w-full bg-white/50 border border-sama-brown/20 focus:border-sama-black p-5 outline-none text-xs rounded-[2px] transition-all font-light leading-loose text-sama-neutral"
+                ></textarea>
+              </div>
+              <div class="flex justify-end">
+                <button
+                  onclick="saveClientNotes()"
+                  class="bg-sama-black text-sama-brown px-10 py-4 text-[10px] font-black uppercase tracking-[0.3em] hover:bg-sama-brown hover:text-sama-black transition-all shadow-xl rounded-[2px]"
+                >
+                  Perbarui Rekam Somatik
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: ADMIN DASHBOARD ==================== -->
+      <section
+        id="view-admin"
+        class="hidden fade-in py-16 max-w-7xl mx-auto px-6 md:px-12"
+      >
+        <div
+          class="flex flex-col md:flex-row justify-between items-start md:items-end border-b-2 border-sama-brown/30 pb-10 mb-12"
+        >
+          <div>
+            <span
+              class="text-[10px] uppercase tracking-[0.3em] text-sama-brown font-black block mb-2"
+              >Pusat Administrasi & Pengendali Sistem</span
+            >
+            <h2
+              class="serif-display text-4xl md:text-5xl font-light text-sama-black"
+            >
+              Command Center:
+              <span class="italic text-sama-neutral">Admin Lakshmi</span>
+            </h2>
+          </div>
+          <div
+            class="mt-6 md:mt-0 text-[10px] font-bold px-4 py-2 border border-sama-black text-sama-black uppercase tracking-widest flex items-center shadow-sm"
+          >
+            <i class="fa-solid fa-shield-halved mr-3 text-sama-brown"></i>Ledger
+            Enkripsi Keamanan Aktif
+          </div>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12 text-sama-black"
+        >
+          <div
+            class="tonal-card p-8 flex flex-col justify-between h-40 bg-sama-creamDeep/40"
+          >
+            <span
+              class="text-[10px] uppercase tracking-[0.2em] font-black text-sama-neutral"
+              >Estimasi Pendapatan</span
+            >
+            <h3
+              id="admin-stat-revenue"
+              class="serif-display text-3xl font-light"
+            >
+              Rp 5.200.000
+            </h3>
+            <span
+              class="text-[9px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded inline-block w-max"
+              >PERTUMBUHAN +12%</span
+            >
+          </div>
+          <div
+            class="tonal-card p-8 flex flex-col justify-between h-40 bg-sama-creamDeep/40"
+          >
+            <span
+              class="text-[10px] uppercase tracking-[0.2em] font-black text-sama-neutral"
+              >Profil Terverifikasi</span
+            >
+            <h3
+              id="admin-stat-members"
+              class="serif-display text-3xl font-light"
+            >
+              4 Akun
+            </h3>
+            <span class="text-[9px] text-sama-neutral font-bold uppercase"
+              >Batas Maksimal: 50 Akun</span
+            >
+          </div>
+          <div
+            class="tonal-card p-8 flex flex-col justify-between h-40 bg-sama-creamDeep/40"
+          >
+            <span
+              class="text-[10px] uppercase tracking-[0.2em] font-black text-sama-neutral"
+              >Sesi Pilihan Terpesan</span
+            >
+            <h3
+              id="admin-stat-bookings"
+              class="serif-display text-3xl font-light"
+            >
+              12 Booking
+            </h3>
+            <span class="text-[9px] text-sama-neutral font-bold uppercase"
+              >Log Aktif Saat Ini</span
+            >
+          </div>
+          <div
+            class="bg-sama-black text-sama-brown p-8 rounded-[4px] flex flex-col justify-between h-40 shadow-2xl border border-sama-brown/20"
+          >
+            <span class="text-[10px] uppercase tracking-[0.2em] font-black"
+              >Batas Kepadatan Studio</span
+            >
+            <div class="flex items-baseline space-x-2">
+              <h3
+                id="admin-stat-capacity"
+                class="serif-display text-3xl font-bold"
+              >
+                95%
+              </h3>
+              <span class="text-[10px] font-bold opacity-40">PEAK</span>
+            </div>
+            <button
+              onclick="toggleStudioCapacity()"
+              class="text-sama-brown hover:text-white text-[9px] font-black uppercase tracking-[0.3em] flex items-center transition-colors"
+            >
+              Ubah Batas Kepadatan
+              <i class="fa-solid fa-sync ml-2 text-[8px]"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-7 space-y-6">
+            <div
+              class="flex justify-between items-center border-b border-sama-brown/20 pb-4"
+            >
+              <h3 class="serif-display text-3xl font-light text-sama-black">
+                Manajemen Akun Anggota
+              </h3>
+              <span
+                id="active-members-count"
+                class="bg-sama-black text-sama-brown text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-tighter"
+                >4 Akun Terdaftar</span
+              >
+            </div>
+            <div
+              class="bg-white border border-sama-brown/20 rounded-[2px] overflow-hidden shadow-xl"
+            >
+              <div class="overflow-x-auto">
+                <table
+                  class="w-full text-left border-collapse text-xs text-sama-black"
+                >
+                  <thead>
+                    <tr
+                      class="bg-sama-black text-sama-brown text-[10px] font-black uppercase tracking-widest"
+                    >
+                      <th class="py-5 px-6">Identitas Anggota</th>
+                      <th class="py-5 px-6">Peran & Status</th>
+                      <th class="py-5 px-6">Kunci Identitas</th>
+                      <th class="py-5 px-6 text-right">Opsi</th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    id="admin-members-tbody"
+                    class="divide-y divide-sama-brown/10"
+                  >
+                    <!-- Injected dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <h3
+              class="serif-display text-3xl font-light text-sama-black border-b border-sama-brown/20 pb-4"
+            >
+              Persetujuan Transaksi Deposit
+            </h3>
+            <div class="tonal-card p-10 space-y-6 bg-sama-cream shadow-inner">
+              <p
+                class="text-[11px] text-sama-neutral leading-relaxed font-bold uppercase tracking-widest border-l-2 border-sama-brown pl-4"
+              >
+                Pengecekan wire transfer bank wajib dilakukan sebelum admin
+                merilis kunci sistem login bagi pendaftar baru.
+              </p>
+              <div id="admin-ledger-list" class="space-y-4">
+                <!-- Invoices populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER (ALAMAT CILEGON, NO TELEPON, INSTAGRAM) -->
+    <footer
+      class="bg-sama-black text-sama-cream py-16 mt-auto border-t-2 border-sama-brown"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 items-start"
+      >
+        <div class="md:col-span-4 space-y-4">
+          <div class="flex items-center space-x-3">
+            <svg
+              class="h-8 w-8 text-sama-brown"
+              viewBox="0 0 100 100"
+              fill="currentColor"
+            >
+              <path
+                d="M50 10C50 10 30 40 30 60C30 75 40 85 50 85C60 85 70 75 70 60C70 40 50 10 50 10Z"
+                fill-opacity="0.3"
+              />
+            </svg>
+            <span
+              class="serif-display text-2xl uppercase tracking-[0.2em] text-sama-brown font-bold lowercase"
+              >samastudio</span
+            >
+          </div>
+          <p class="text-[11px] text-sama-cream/60 leading-relaxed font-light">
+            Menghidupkan kesadaran penuh antara jiwa dan raga. Pusat keheningan
+            pikiran di tengah kesibukan kota modern.
+          </p>
+        </div>
+
+        <!-- Kontak & Alamat Cilegon -->
+        <div class="md:col-span-4 space-y-4 text-xs">
+          <h5
+            class="font-bold uppercase text-sama-brown text-[10px] tracking-widest"
+          >
+            Kontak & Lokasi
+          </h5>
+          <ul class="space-y-3 text-sama-cream/70 font-light">
+            <li class="flex items-start">
+              <i
+                class="fa-solid fa-map-location-dot mt-1 mr-3 text-sama-brown"
+              ></i>
+              <span>
+                Jl. Kyai H. Yasin Beji No. 12, Kel. Kotabumi, Kec. Purwakarta,
+                <br />
+                <strong>Kota Cilegon, Banten 42435</strong>
+              </span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa-solid fa-phone mr-3 text-sama-brown"></i>
+              <span>+62 (254) 8892-1209</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa-solid fa-envelope mr-3 text-sama-brown"></i>
+              <span>info@samastudio.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sosial Media & Legalitas -->
+        <div class="md:col-span-4 space-y-4 text-xs">
+          <h5
+            class="font-bold uppercase text-sama-brown text-[10px] tracking-widest"
+          >
+            Ikuti Kami
+          </h5>
+          <ul class="space-y-3 text-sama-cream/70 font-light">
+            <li class="flex items-center">
+              <i
+                class="fa-brands fa-instagram mr-3 text-sama-brown text-base"
+              ></i>
+              <a
+                href="https://instagram.com/samastudio"
+                target="_blank"
+                class="hover:text-sama-brown underline decoration-sama-brown/30 transition-colors"
+              >
+                @samastudio.cilegon
+              </a>
+            </li>
+            <li class="flex items-center">
+              <i class="fa-brands fa-youtube mr-3 text-sama-brown"></i>
+              <a href="#" class="hover:text-sama-brown transition-colors"
+                >samastudio Wellness</a
+              >
+            </li>
+          </ul>
+          <div
+            class="pt-4 border-t border-sama-brown/10 text-[9px] text-sama-cream/40"
+          >
+            &copy; 2026 samastudio. Semua Hak Dilindungi Undang-Undang. <br />
+            Cilegon, Banten, Indonesia.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT APP ENGINE -->
+    <script>
+      const state = {
+        currentUser: null,
+        // Class dynamic structures matching requested items (Active schedules)
+        classes: [
+          {
+            id: "c1",
+            day: "Senin",
+            date: "22 Juni 2026",
+            time: "08:00 WIB",
+            name: "Postural Alignment Flow",
+            teacher: "Guru Ananda",
+            tag: "Anatomi",
+            vibe: "Focused Restoration",
+            capacity: 8,
+            filled: 5,
+          },
+          {
+            id: "c2",
+            day: "Senin",
+            date: "22 Juni 2026",
+            time: "11:30 WIB",
+            name: "Sacred Resonance Sound Bath",
+            teacher: "Guru Dev",
+            tag: "Akustik",
+            vibe: "Theta State Meditation",
+            capacity: 8,
+            filled: 7,
+          },
+          {
+            id: "c3",
+            day: "Selasa",
+            date: "23 Juni 2026",
+            time: "15:00 WIB",
+            name: "Spinal Decompression Hatha",
+            teacher: "Guru Ananda",
+            tag: "Tulang Belakang",
+            vibe: "Moderate Grounding",
+            capacity: 8,
+            filled: 3,
+          },
+          {
+            id: "c4",
+            day: "Selasa",
+            date: "23 Juni 2026",
+            time: "17:30 WIB",
+            name: "Neural Somatic Breathing",
+            teacher: "Guru Sita",
+            tag: "Pernapasan",
+            vibe: "Milky Deep Calm",
+            capacity: 8,
+            filled: 4,
+          },
+        ],
+        users: [
+          {
+            email: "member@samastudio.com",
+            pass: "sama123",
+            name: "Sarah Connor",
+            role: "member",
+            status: "Active",
+            key: "#SAMA-408992",
+            target: "Penyembuhan Saraf Lumbar",
+            notes:
+              "Menunjukkan perkembangan luar biasa dalam menahan asana downward dog. Disarankan menggunakan matras ekstra di lutut.",
+          },
+          {
+            email: "trainer@samastudio.com",
+            pass: "sama123",
+            name: "Guru Ananda",
+            role: "trainer",
+            status: "Active",
+            key: "#GURU-99120",
+            spec: "Anatomical & Acoustic Release",
+            notes: "Master Instructor terakreditasi.",
+          },
+          {
+            email: "admin@samastudio.com",
+            pass: "sama123",
+            name: "Admin Lakshmi",
+            role: "admin",
+            status: "Active",
+            key: "#ADMIN-00122",
+            tier: "System Owner Token",
+            notes: "Administrator utama pangkalan data.",
+          },
+          {
+            email: "bruce@samastudio.com",
+            pass: "sama123",
+            name: "Bruce Wayne",
+            role: "member",
+            status: "Suspended",
+            key: "#SAMA-77291",
+            target: "Pemulihan Sendi Traumatis",
+            notes:
+              "Cedera pundak akibat benturan keras fisik luar. Dilarang melakukan beban bertumpu di lengan atas.",
+          },
+        ],
+        bookings: [
+          { id: "b1", memberEmail: "member@samastudio.com", classId: "c2" },
+          { id: "b2", memberEmail: "member@samastudio.com", classId: "c4" },
+        ],
+        pendingPayments: [
+          {
+            id: "p1",
+            name: "Rangga Yudha",
+            tier: "Sattva Sequence",
+            value: "Rp 1.800.000",
+            status: "Awaiting",
+          },
+          {
+            id: "p2",
+            name: "Dewi Lestari",
+            tier: "Luxe Cocoon",
+            value: "Rp 3.400.000",
+            status: "Awaiting",
+          },
+        ],
+        studioCap: "95%",
+      };
+
+      // Custom Toast Notification
+      function showToast(message, type = "success") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+        toast.className =
+          "fade-in bg-sama-black text-sama-cream text-[10px] font-bold uppercase tracking-widest py-4 px-8 border-l-4 border-sama-brown rounded-[2px] shadow-2xl flex items-center space-x-4 pointer-events-auto";
+
+        let icon = '<i class="fa-solid fa-circle-check text-sama-brown"></i>';
+        if (type === "error")
+          icon = '<i class="fa-solid fa-circle-exclamation text-rose-500"></i>';
+        if (type === "info")
+          icon = '<i class="fa-solid fa-fingerprint text-sama-brown"></i>';
+
+        toast.innerHTML = `${icon} <span class="leading-relaxed">${message}</span>`;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add(
+            "opacity-0",
+            "transition-opacity",
+            "duration-500",
+          );
+          setTimeout(() => toast.remove(), 500);
+        }, 3500);
+      }
+
+      // Single Page Router
+      function navigateTo(viewId) {
+        const views = ["home", "login", "member", "trainer", "admin"];
+        views.forEach((v) => {
+          document.getElementById(`view-${v}`)?.classList.add("hidden");
+        });
+        document.getElementById(`view-${viewId}`)?.classList.remove("hidden");
+        syncNavUI(viewId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Sync Nav UI with Session State
+      function syncNavUI(currentView) {
+        const userStatusDiv = document.getElementById("nav-user-status");
+        const portalBtn = document.getElementById("nav-portal-btn");
+        const logoutBtn = document.getElementById("nav-logout-btn");
+
+        if (state.currentUser) {
+          userStatusDiv.classList.remove("hidden");
+          document.getElementById("nav-username").textContent =
+            state.currentUser.name;
+          document.getElementById("nav-userrole").textContent =
+            state.currentUser.role === "member"
+              ? "Verified Member"
+              : state.currentUser.role === "trainer"
+                ? "Master Trainer"
+                : "Admin Lakshmi";
+          portalBtn.textContent = "Dashboard";
+          portalBtn.onclick = () => navigateTo(state.currentUser.role);
+          logoutBtn.classList.remove("hidden");
+        } else {
+          userStatusDiv.classList.add("hidden");
+          portalBtn.textContent = "Portal";
+          portalBtn.onclick = () => navigateTo("login");
+          logoutBtn.classList.add("hidden");
+        }
+      }
+
+      // Auto-fill Simulator
+      function presetLogin(role) {
+        const account = state.users.find((u) => u.role === role);
+        if (account) {
+          document.getElementById("login-email").value = account.email;
+          document.getElementById("login-password").value = account.pass;
+          showToast(`Data login tersalin otomatis: ${account.name}`, "info");
+        }
+      }
+
+      // Login Action Handling
+      function handleLoginSubmit(event) {
+        event.preventDefault();
+        const email = document.getElementById("login-email").value;
+        const pass = document.getElementById("login-password").value;
+        const user = state.users.find(
+          (u) => u.email === email && u.pass === pass,
+        );
+
+        if (!user) {
+          showToast("Gagal Autentikasi: Akun tidak ditemukan.", "error");
+          return;
+        }
+        if (user.status === "Suspended") {
+          showToast(
+            "Kunci Akses Dicabut. Silakan hubungi admin studio.",
+            "error",
+          );
+          return;
+        }
+
+        state.currentUser = user;
+        showToast(
+          `Autentikasi Berhasil. Selamat datang kembali di samastudio, ${user.name}.`,
+          "success",
+        );
+        initializeMemberDashboard();
+        initializeTrainerDashboard();
+        initializeAdminDashboard();
+        navigateTo(user.role);
+      }
+
+      // Logout
+      function logout() {
+        state.currentUser = null;
+        document.getElementById("login-email").value = "";
+        document.getElementById("login-password").value = "";
+        showToast(
+          "Portal Decoupled. Terima kasih telah melatih batin Anda hari ini.",
+          "success",
+        );
+        renderHomeSchedule();
+        navigateTo("home");
+      }
+
+      // Render Home Schedule Dynamic Cards (Bahasa Indonesia)
+      function renderHomeSchedule() {
+        const grid = document.getElementById("home-classes-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        state.classes.forEach((c) => {
+          // Calculate dynamic class bookings count
+          const totalBooked = state.bookings.filter(
+            (b) => b.classId === c.id,
+          ).length;
+          const activeBookingsCount = c.filled + totalBooked;
+
+          const card = document.createElement("div");
+          card.className =
+            "tonal-card bg-white p-8 flex flex-col justify-between h-[360px] border border-sama-brown/20";
+          card.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center border-b border-sama-brown/10 pb-3">
+                            <div class="text-left">
+                                <span class="block text-[10px] font-bold text-sama-black uppercase">${c.day}</span>
+                                <span class="block text-[9px] text-sama-neutral font-light">${c.date}</span>
+                            </div>
+                            <span class="font-mono text-xs font-bold text-sama-brown bg-sama-creamDeep px-2 py-0.5 rounded">${c.time}</span>
+                        </div>
+                        
+                        <div class="space-y-1">
+                            <span class="text-[8px] bg-sama-brown/10 text-sama-neutral font-black uppercase tracking-wider px-2 py-0.5 rounded-sm inline-block">${c.tag} Protocol</span>
+                            <h4 class="serif-display text-xl font-normal text-sama-black leading-tight">${c.name}</h4>
+                            <p class="text-[11px] text-sama-neutral font-medium italic">Fokus: ${c.vibe}</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 pt-4 border-t border-sama-brown/10">
+                        <div class="flex justify-between items-center text-[10px]">
+                            <span class="text-sama-neutral font-light"><i class="fa-solid fa-user-tie mr-1.5 text-sama-brown"></i>${c.teacher}</span>
+                            <span class="font-bold text-sama-black"><i class="fa-solid fa-users mr-1.5 text-sama-brown"></i>${activeBookingsCount} / ${c.capacity}</span>
+                        </div>
+
+                        ${
+                          state.currentUser &&
+                          state.currentUser.role === "member"
+                            ? state.bookings.some(
+                                (b) =>
+                                  b.memberEmail === state.currentUser.email &&
+                                  b.classId === c.id,
+                              )
+                              ? `<button class="w-full bg-sama-brown text-sama-black py-2 text-[9px] font-black uppercase tracking-widest cursor-default rounded-[2px]" disabled>Sudah Dipesan</button>`
+                              : `<button onclick="handleQuickBook('${c.id}')" class="w-full bg-sama-black text-sama-brown hover:bg-sama-brown hover:text-sama-black py-2.5 text-[9px] font-black uppercase tracking-widest transition-all rounded-[2px]">Ambil Sesi</button>`
+                            : `<button onclick="navigateTo('login')" class="w-full border border-sama-black text-sama-black hover:bg-sama-black hover:text-sama-cream py-2.5 text-[9px] font-black uppercase tracking-widest transition-all rounded-[2px]">Login Untuk Booking</button>`
+                        }
+                    </div>
+                `;
+          grid.appendChild(card);
+        });
+      }
+
+      function handleQuickBook(classId) {
+        if (!state.currentUser) {
+          showToast(
+            "Verifikasi Identitas diperlukan. Mengalihkan ke gerbang portal...",
+            "info",
+          );
+          setTimeout(() => navigateTo("login"), 800);
+          return;
+        }
+        if (state.currentUser.role !== "member") {
+          showToast(
+            "Hanya dapat memesan melalui akun bertipe Member.",
+            "error",
+          );
+          return;
+        }
+        performClassBooking(classId);
+      }
+
+      function initializeMemberDashboard() {
+        if (!state.currentUser || state.currentUser.role !== "member") return;
+        document.getElementById("member-display-name").textContent =
+          state.currentUser.name;
+        renderMemberBookings();
+        renderMemberScheduleBookingTable();
+      }
+
+      function renderMemberBookings() {
+        const tbody = document.getElementById("member-bookings-tbody");
+        const noMsg = document.getElementById("no-bookings-message");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+
+        const myBookings = state.bookings.filter(
+          (b) => b.memberEmail === state.currentUser.email,
+        );
+        if (myBookings.length === 0) {
+          noMsg.classList.remove("hidden");
+          return;
+        } else {
+          noMsg.classList.add("hidden");
+        }
+
+        myBookings.forEach((b) => {
+          const yogaClass = state.classes.find((c) => c.id === b.classId);
+          if (!yogaClass) return;
+          const tr = document.createElement("tr");
+          tr.className =
+            "hover:bg-sama-creamDeep/30 transition-colors duration-200";
+          tr.innerHTML = `
+                    <td class="py-5 px-8 font-black text-sama-black text-[10px] uppercase tracking-widest">${yogaClass.day}, ${yogaClass.time}</td>
+                    <td class="py-5 px-8">
+                        <span class="font-bold text-sama-black block">${yogaClass.name}</span>
+                        <span class="block text-[9px] text-sama-brown uppercase tracking-widest font-black mt-1">${yogaClass.teacher}</span>
+                    </td>
+                    <td class="py-5 px-8 text-sama-neutral font-bold italic">${yogaClass.vibe}</td>
+                    <td class="py-5 px-8 text-right">
+                        <button onclick="cancelBooking('${b.id}')" class="text-rose-600 hover:text-rose-950 uppercase tracking-[0.2em] font-black text-[9px] transition-colors inline-flex items-center space-x-3">
+                            <i class="fa-solid fa-fingerprint"></i> <span>Batalkan Reservasi</span>
+                        </button>
+                    </td>
+                `;
+          tbody.appendChild(tr);
+        });
+        document.getElementById("member-remaining-sessions").textContent =
+          `${12 - myBookings.length} Sesi Aktif Tersisa`;
+      }
+
+      function renderMemberScheduleBookingTable() {
+        const tbody = document.getElementById("member-schedule-tbody");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+
+        state.classes.forEach((c) => {
+          const isBooked = state.bookings.some(
+            (b) =>
+              b.memberEmail === state.currentUser.email && b.classId === c.id,
+          );
+          const tr = document.createElement("tr");
+          tr.className =
+            "hover:bg-sama-creamDeep/20 transition-colors duration-200";
+          tr.innerHTML = `
+                    <td class="py-5 px-6 font-black text-sama-black text-[10px] uppercase tracking-widest">${c.day}, ${c.time}</td>
+                    <td class="py-5 px-6">
+                        <span class="font-bold block text-sama-black">${c.name}</span>
+                        <span class="inline-block bg-sama-black text-sama-brown text-[8px] tracking-widest uppercase font-black px-2 py-0.5 mt-2 rounded-sm border border-sama-brown/30">${c.tag}</span>
+                    </td>
+                    <td class="py-5 px-6 text-sama-neutral font-bold uppercase tracking-widest text-[10px]">${c.teacher}</td>
+                    <td class="py-5 px-6 text-right">
+                        ${
+                          isBooked
+                            ? `<span class="text-sama-brown font-black uppercase text-[8px] tracking-widest bg-sama-black px-4 py-2 border border-sama-brown/50"><i class="fa-solid fa-lock mr-2"></i> Sudah Dipesan</span>`
+                            : `<button onclick="performClassBooking('${c.id}')" class="bg-sama-brown text-sama-black hover:bg-sama-black hover:text-sama-brown px-5 py-2.5 text-[8px] font-black uppercase tracking-widest transition-all rounded-[2px]">
+                                Konfirmasi Booking
+                            </button>`
+                        }
+                    </td>
+                `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function performClassBooking(classId) {
+        const isBooked = state.bookings.some(
+          (b) =>
+            b.memberEmail === state.currentUser.email && b.classId === classId,
+        );
+        if (isBooked) {
+          showToast("Anda telah memesan sesi ini sebelumnya.", "error");
+          return;
+        }
+
+        const newBooking = {
+          id: "b-" + Math.random().toString(36).substr(2, 9),
+          memberEmail: state.currentUser.email,
+          classId: classId,
+        };
+        state.bookings.push(newBooking);
+        showToast("Konfirmasi Berhasil. Tempat Anda telah dipesan.", "success");
+
+        initializeMemberDashboard();
+        initializeTrainerDashboard();
+        initializeAdminDashboard();
+        renderHomeSchedule();
+      }
+
+      function cancelBooking(bookingId) {
+        state.bookings = state.bookings.filter((b) => b.id !== bookingId);
+        showToast(
+          "Reservasi dibatalkan. Tempat Anda kini terbuka bagi anggota lain.",
+          "info",
+        );
+        initializeMemberDashboard();
+        initializeTrainerDashboard();
+        initializeAdminDashboard();
+        renderHomeSchedule();
+      }
+
+      function initializeTrainerDashboard() {
+        if (!state.currentUser || state.currentUser.role !== "trainer") return;
+        document.getElementById("trainer-display-name").textContent =
+          state.currentUser.name;
+        renderTrainerLedClasses();
+        populateTrainerClients();
+      }
+
+      function renderTrainerLedClasses() {
+        const listDiv = document.getElementById("trainer-courses-list");
+        if (!listDiv) return;
+        listDiv.innerHTML = "";
+
+        const myClasses = state.classes.filter(
+          (c) => c.teacher === state.currentUser.name,
+        );
+        myClasses.forEach((c) => {
+          const totalBooked = state.bookings.filter(
+            (b) => b.classId === c.id,
+          ).length;
+          const activeCount = c.filled + totalBooked;
+
+          const card = document.createElement("div");
+          card.className =
+            "border-b border-sama-brown/20 pb-6 last:border-b-0 last:pb-0 flex justify-between items-center";
+          card.innerHTML = `
+                    <div>
+                        <span class="block text-sama-neutral text-[9px] font-bold uppercase tracking-widest">${c.day}, ${c.time}</span>
+                        <h4 class="serif-display text-xl font-light text-sama-black mt-1">${c.name}</h4>
+                        <span class="inline-block text-[9px] uppercase tracking-widest text-sama-brown font-black mt-2 underline">${c.vibe}</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[8px] uppercase tracking-widest text-sama-neutral font-black mb-1">Total Peserta</span>
+                        <span class="serif-display text-3xl text-sama-black font-bold">${activeCount} <span class="text-xs text-sama-brown font-light">/ ${c.capacity}</span></span>
+                    </div>
+                `;
+          listDiv.appendChild(card);
+        });
+      }
+
+      function populateTrainerClients() {
+        const select = document.getElementById("trainer-client-select");
+        if (!select) return;
+        select.innerHTML = "";
+
+        state.users
+          .filter((u) => u.role === "member")
+          .forEach((m) => {
+            const opt = document.createElement("option");
+            opt.value = m.email;
+            opt.textContent = `${m.name} (${m.key})`;
+            select.appendChild(opt);
+          });
+        loadSelectedClientNotes();
+      }
+
+      function loadSelectedClientNotes() {
+        const targetEmail = document.getElementById(
+          "trainer-client-select",
+        ).value;
+        const client = state.users.find((u) => u.email === targetEmail);
+        if (client) {
+          document.getElementById("trainer-member-tier").textContent =
+            client.status === "Suspended"
+              ? "Akses Kunci Dicabut"
+              : "Anggota Aktif (Sattva)";
+          document.getElementById(
+            "trainer-member-last-attendance",
+          ).textContent = client.target;
+          document.getElementById("trainer-client-notes").value = client.notes;
+        }
+      }
+
+      function saveClientNotes() {
+        const targetEmail = document.getElementById(
+          "trainer-client-select",
+        ).value;
+        const notesText = document.getElementById("trainer-client-notes").value;
+        const client = state.users.find((u) => u.email === targetEmail);
+        if (client) {
+          client.notes = notesText;
+          showToast(
+            `Catatan perkembangan somatik ${client.name} berhasil disimpan.`,
+            "success",
+          );
+        }
+      }
+
+      function initializeAdminDashboard() {
+        if (!state.currentUser || state.currentUser.role !== "admin") return;
+        const activeMemberCount = state.users.filter(
+          (u) => u.role === "member" && u.status === "Active",
+        ).length;
+        const approvedDepositsCount = state.pendingPayments.filter(
+          (p) => p.status === "Verified",
+        ).length;
+
+        // Formulaic calculations
+        const totalRevenue =
+          activeMemberCount * 1800000 + approvedDepositsCount * 1800000;
+
+        document.getElementById("admin-stat-revenue").textContent =
+          "Rp " + totalRevenue.toLocaleString("id-ID");
+        document.getElementById("admin-stat-members").textContent =
+          `${state.users.filter((u) => u.role === "member").length} Akun`;
+        document.getElementById("admin-stat-bookings").textContent =
+          `${state.bookings.length} Booking`;
+        document.getElementById("admin-stat-capacity").textContent =
+          state.studioCap;
+        document.getElementById("active-members-count").textContent =
+          `${state.users.length} Akun Terdaftar`;
+
+        renderAdminMembersTable();
+        renderAdminLedgerPipeline();
+      }
+
+      function renderAdminMembersTable() {
+        const tbody = document.getElementById("admin-members-tbody");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+
+        state.users.forEach((u) => {
+          const tr = document.createElement("tr");
+          tr.className =
+            "hover:bg-sama-creamDeep/30 transition-colors duration-200";
+          tr.innerHTML = `
+                    <td class="py-5 px-6">
+                        <span class="font-bold text-sama-black block uppercase tracking-tighter text-sm">${u.name}</span>
+                        <span class="block text-[9px] text-sama-neutral font-bold tracking-widest mt-1">${u.email}</span>
+                    </td>
+                    <td class="py-5 px-6">
+                        <span class="inline-block px-2 py-0.5 rounded-[2px] text-[8px] font-black tracking-widest ${u.role === "admin" ? "bg-sama-black text-sama-brown" : "bg-sama-brown/10 text-sama-brown"} uppercase mr-2 border border-sama-brown/20">${u.role}</span>
+                        <span class="inline-block text-[8px] font-bold tracking-widest ${u.status === "Active" ? "text-emerald-700" : "text-rose-700"} uppercase border-b border-current">${u.status}</span>
+                    </td>
+                    <td class="py-5 px-6 text-sama-neutral font-mono text-xs font-bold">${u.key}</td>
+                    <td class="py-5 px-6 text-right">
+                        ${
+                          u.role !== "admin"
+                            ? `<button onclick="toggleUserStatus('${u.email}')" class="bg-sama-black text-sama-brown hover:bg-sama-brown hover:text-sama-black px-4 py-2 rounded-[2px] font-black text-[8px] uppercase tracking-[0.2em] transition-all border border-sama-brown/30">
+                                Ubah Status
+                            </button>`
+                            : `<span class="text-sama-brown font-black italic text-[9px] uppercase tracking-widest">Kunci Induk</span>`
+                        }
+                    </td>
+                `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function toggleUserStatus(email) {
+        const user = state.users.find((u) => u.email === email);
+        if (user) {
+          user.status = user.status === "Active" ? "Suspended" : "Active";
+          showToast(
+            `Status login akun ${user.name} berhasil diubah menjadi: ${user.status}.`,
+            "info",
+          );
+          initializeAdminDashboard();
+          initializeTrainerDashboard();
+          initializeMemberDashboard();
+        }
+      }
+
+      function toggleStudioCapacity() {
+        state.studioCap = state.studioCap === "95%" ? "50% (Dibatasi)" : "95%";
+        showToast(
+          `Batas Kepadatan Studio disesuaikan menjadi ${state.studioCap}.`,
+          "info",
+        );
+        initializeAdminDashboard();
+      }
+
+      function renderAdminLedgerPipeline() {
+        const listDiv = document.getElementById("admin-ledger-list");
+        if (!listDiv) return;
+        listDiv.innerHTML = "";
+
+        const activePayments = state.pendingPayments.filter(
+          (p) => p.status === "Awaiting",
+        );
+        if (activePayments.length === 0) {
+          listDiv.innerHTML = `<div class="text-center text-xs py-10 text-sama-neutral font-bold uppercase tracking-widest opacity-30"><i class="fa-solid fa-stamp text-2xl mb-4 block animate-bounce"></i>Ledger Selesai</div>`;
+          return;
+        }
+
+        activePayments.forEach((p) => {
+          const card = document.createElement("div");
+          card.className =
+            "bg-white/60 border border-sama-brown/20 p-6 rounded-[2px] flex justify-between items-center shadow-sm";
+          card.innerHTML = `
+                    <div>
+                        <h4 class="font-black text-sama-black text-xs uppercase tracking-tighter">${p.name}</h4>
+                        <span class="block text-[9px] text-sama-neutral font-bold uppercase tracking-widest mt-1">${p.tier} • ${p.value}</span>
+                    </div>
+                    <button onclick="verifyLedgerDeposit('${p.id}')" class="bg-sama-black text-sama-brown hover:bg-sama-brown hover:text-sama-black px-5 py-2 text-[8px] font-black uppercase tracking-widest rounded-[2px] transition-all border border-sama-brown/30">
+                        Setujui Deposit
+                    </button>
+                `;
+          listDiv.appendChild(card);
+        });
+      }
+
+      function verifyLedgerDeposit(paymentId) {
+        const pay = state.pendingPayments.find((p) => p.id === paymentId);
+        if (pay) {
+          pay.status = "Verified";
+          const cleanEmail =
+            pay.name.toLowerCase().replace(/\s+/g, "") + "@samastudio.com";
+
+          // Add newly approved user to state
+          state.users.push({
+            email: cleanEmail,
+            pass: "sama123",
+            name: pay.name,
+            role: "member",
+            status: "Active",
+            key: "#SAMA-" + Math.floor(100000 + Math.random() * 900000),
+            target: "Penyelaras Tubuh Baru",
+            notes:
+              "Keanggotaan dikonfirmasi via transfer deposit. Perlu dilakukan pemetaan posisi tubuh perdana.",
+          });
+
+          showToast(
+            ` Deposit Terverifikasi. Sistem berhasil membuat token kunci untuk: ${pay.name}.`,
+            "success",
+          );
+          initializeAdminDashboard();
+          initializeTrainerDashboard();
+          initializeMemberDashboard();
+        }
+      }
+
+      window.onload = function () {
+        renderHomeSchedule();
+        navigateTo("home");
+      };
+    </script>
+  </body>
+</html>
